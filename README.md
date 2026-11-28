@@ -74,7 +74,7 @@ A instância executa um container Docker com o **code-server** (Visual Studio Co
 ### Passo 2: Executar o script de provisionamento
 No terminal do CloudShell, execute:
 ```sh
-curl -sS https://raw.githubusercontent.com/infobarbosa/mysql-rowstore-demo/main/launch-lab.sh | bash
+curl -sS https://raw.githubusercontent.com/labzinho/mysql-rowstore-demo/main/launch-lab.sh | bash
 ```
 
 O script realizará de forma automatizada:
@@ -228,7 +228,7 @@ Compare duas consultas sobre a mesma tabela `cliente`, gravada dos dois jeitos:
 
 Com 7 clientes a diferença é invisível. Com 100 milhões de clientes e 30 colunas de tamanho parecido, a segunda consulta lê, no rowstore, cerca de 15 vezes mais bytes do que precisa: 30 colunas para usar 2. Os bancos colunares ainda comprimem muito melhor, porque valores da mesma coluna se parecem entre si: a coluna `uf` é uma sequência de `SP`, `RJ`, `MG`…
 
-O arranjo colunar é o assunto do laboratório [clickhouse-columnstore-demo](https://github.com/infobarbosa/clickhouse-columnstore-demo). E não confunda colunar com **wide-column**, o modelo do Cassandra, que apesar do nome guarda linhas: veja o laboratório [cassandra-widecolumn-demo](https://github.com/infobarbosa/cassandra-widecolumn-demo).
+O arranjo colunar é o assunto do laboratório [clickhouse-columnstore-demo](https://github.com/labzinho/clickhouse-columnstore-demo). E não confunda colunar com **wide-column**, o modelo do Cassandra, que apesar do nome guarda linhas: veja o laboratório [cassandra-widecolumn-demo](https://github.com/labzinho/cassandra-widecolumn-demo).
 
 ### 1.d. Quem são e onde se aplicam
 
@@ -257,7 +257,7 @@ O que explica esse topo é o tipo de trabalho que quase todo sistema tem: **OLTP
 | **ERP e CRM** | muitas tabelas relacionadas, `JOIN` e integridade referencial |
 | **Backend de aplicações web** | o padrão de acesso típico: ler e gravar poucas linhas por requisição |
 
-O rowstore é a escolha errada quando a carga é **analítica**: relatórios e painéis que varrem milhões de linhas e poucas colunas. Nesse caso, um banco colunar ou um data lake em Parquet lê uma fração dos bytes. O mesmo vale para séries temporais em volume muito alto (veja o laboratório [influxdb-timeseries-demo](https://github.com/infobarbosa/influxdb-timeseries-demo)) e para leitura em escala global, distribuída em muitos servidores (o caso do Cassandra).
+O rowstore é a escolha errada quando a carga é **analítica**: relatórios e painéis que varrem milhões de linhas e poucas colunas. Nesse caso, um banco colunar ou um data lake em Parquet lê uma fração dos bytes. O mesmo vale para séries temporais em volume muito alto (veja o laboratório [influxdb-timeseries-demo](https://github.com/labzinho/influxdb-timeseries-demo)) e para leitura em escala global, distribuída em muitos servidores (o caso do Cassandra).
 
 ### 1.e. Na arquitetura
 
@@ -267,7 +267,7 @@ Na prática, os dois mundos convivem. O banco orientado a linha é a **fonte da 
 
 - **CDC** (*change data capture*) captura cada mudança do banco transacional e a entrega a outros sistemas, quase em tempo real.
 - **ETL** (*extract, transform, load*) faz o mesmo em lote, por exemplo uma vez por noite.
-- Do outro lado, os dados ganham o formato que a análise precisa: colunas, em Parquet ou num banco colunar. Esse é o assunto dos laboratórios [iceberg-tableformat-demo](https://github.com/infobarbosa/iceberg-tableformat-demo) e [clickhouse-columnstore-demo](https://github.com/infobarbosa/clickhouse-columnstore-demo).
+- Do outro lado, os dados ganham o formato que a análise precisa: colunas, em Parquet ou num banco colunar. Esse é o assunto dos laboratórios [iceberg-tableformat-demo](https://github.com/labzinho/iceberg-tableformat-demo) e [clickhouse-columnstore-demo](https://github.com/labzinho/clickhouse-columnstore-demo).
 
 Na Parte 2 você desce até o nível mais baixo das imagens da seção 1.b: cria a tabela `cliente`, insere registros e os encontra no arquivo `cliente.ibd`, byte a byte.
 
@@ -1053,14 +1053,14 @@ Fora do horário de aula, é possível executar o mesmo ambiente em qualquer má
 
 Faça o clone deste repositório e inicialize o container com o `compose.yaml` disponível na raiz do projeto:
 ```sh
-git clone https://github.com/infobarbosa/mysql-rowstore-demo.git
+git clone https://github.com/labzinho/mysql-rowstore-demo.git
 cd mysql-rowstore-demo
 docker compose up -d
 ```
 
 Ou, sem clonar o repositório:
 ```sh
-docker run -d --name mysql-lab -p 8080:8080 ghcr.io/infobarbosa/mysql-lab-docker-image:latest
+docker run -d --name mysql-lab -p 8080:8080 ghcr.io/labzinho/mysql-lab-docker-image:latest
 ```
 
 Acesse `http://localhost:8080` no navegador e siga o tutorial a partir do [Passo 3](#passo-3-acessar-a-ide).
