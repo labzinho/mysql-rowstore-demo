@@ -2,7 +2,7 @@
 # ==============================================================================
 # Script de Provisionamento Automático - Laboratório MySQL Rowstore Demo
 # Autor: Prof. Barbosa (infobarbosa@gmail.com)
-# Repositório: https://github.com/infobarbosa/mysql-rowstore-demo
+# Repositório: https://github.com/labzinho/mysql-rowstore-demo
 # ==============================================================================
 
 set -euo pipefail
