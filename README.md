@@ -1060,7 +1060,7 @@ docker compose up -d
 
 Ou, sem clonar o repositório:
 ```sh
-docker run -d --name mysql-lab -p 8080:8080 ghcr.io/infobarbosa/mysql-lab-docker-image:latest
+docker run -d --name mysql-lab -p 8080:8080 ghcr.io/labzinho/mysql-lab-docker-image:latest
 ```
 
 Acesse `http://localhost:8080` no navegador e siga o tutorial a partir do [Passo 3](#passo-3-acessar-a-ide).

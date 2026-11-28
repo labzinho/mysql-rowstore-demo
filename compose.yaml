@@ -1,6 +1,6 @@
 services:
   mysql-lab:
     container_name: mysql-lab
-    image: ghcr.io/infobarbosa/mysql-lab-docker-image:latest
+    image: ghcr.io/labzinho/mysql-lab-docker-image:latest
     ports:
       - "8080:8080"
