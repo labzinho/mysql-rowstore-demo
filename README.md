@@ -2,7 +2,7 @@
 
 Author: Prof. Barbosa<br>
 Contact: infobarbosa@gmail.com<br>
-Github: [infobarbosa](https://github.com/infobarbosa)
+Github: [labzinho](https://github.com/labzinho)
 
 Os bancos de dados relacionais tradicionais, como Oracle, MySQL, SQL Server e PostgreSQL, guardam os dados **orientados a linha** (*rowstore*): os atributos de um registro ficam juntos no disco, um ao lado do outro. Este material revisa essa ideia e depois a mostra na prática, abrindo o arquivo de dados de uma tabela do MySQL para ver onde cada byte de cada registro fica.
 
